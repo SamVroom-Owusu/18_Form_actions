@@ -1,9 +1,10 @@
 import { useActionState, use } from "react";
 
-import { OpinionsContext } from "../store/opinions-context.jsx"
+import { OpinionsContext } from "../store/opinions-context.jsx";
+import { Submit } from "./Submit.jsx";
 
 export function NewOpinion() {
-  const { addOpinion } = use(OpinionsContext)
+  const { addOpinion } = use(OpinionsContext);
 
   async function shareOpinionAction(prevState, formData) {
     const title = formData.get("title");
@@ -35,7 +36,7 @@ export function NewOpinion() {
       };
     }
 
-    await addOpinion({ title, body, userName })
+    await addOpinion({ title, body, userName });
     return { errors: null };
   }
 
@@ -86,9 +87,7 @@ export function NewOpinion() {
           </ul>
         )}
 
-        <p className="actions">
-          <button type="submit">Submit</button>
-        </p>
+        <Submit />
       </form>
     </div>
   );
